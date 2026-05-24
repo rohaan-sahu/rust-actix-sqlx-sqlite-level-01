@@ -1,0 +1,38 @@
+SESSION_STATE:
+  identity:
+    topic: Actix Web HTTP server using actix-web + sqlx + SQLite
+    ruleset: actix-web-sqlx-sqlite-learning-level-01
+    session: 1
+    date: 2026-05-24
+  progress:
+    completed_steps:
+      - 1: Hello-world server — HttpServer, App, single GET route
+      - 2: Route parameters — web::Path<T>, into_inner(), static vs dynamic ordering
+      - 3: Query parameters — web::Query<T>, Option<T> fields, Option<web::Query<T>>
+      - 4: JSON response — web::Json<T> as return type, Serialize
+      - 5: JSON request body — web::Json<T> as extractor, Deserialize
+      - 6: App state — web::Data<T>, Arc, Mutex, move closure, clone pattern
+      - 7a: SQLite pool — SqlitePool::connect, web::Data<SqlitePool>, pool.get_ref()
+      - 7b: Raw queries — execute vs fetch_all, bind(), SqliteRow, manual row.get()
+      - 7c: query_as! macro — FromRow, compile-time SQL validation, DATABASE_URL
+      - 8a: Result return type — map_err, ?, ErrorInternalServerError replacing unwrap
+      - 8b: fetch_optional — Option<User> matching, HttpResponse builder, 404 pattern
+      - 8c: DELETE + rows_affected — SqliteQueryResult metadata, 204 NoContent, *id deref
+    concepts_confirmed:
+      - HttpServer factory closure called once per worker thread
+      - Extractor system — type in handler signature drives injection, not param name
+      - FromRequest trait — how extractors know what to do
+      - web::Data double wrap — Data<Arc<T>>, get_ref() unwraps both layers
+      - Static routes must be registered before dynamic {param} routes
+      - query! vs query_as! — mutation vs selection, no struct arg vs struct arg
+      - execute vs fetch_* — metadata vs row data
+      - Temporaries dropped at end of statement — named bindings live for block
+      - map_err converts sqlx::Error to actix_web::Error — two independent safety concerns
+      - None from fetch_optional is not a DB error — developer decides HTTP meaning
+      - rows_affected() only way to detect missing row on DELETE without fetching
+      - web::Json<T> always 200 — HttpResponse needed for multiple status codes
+      - id-targeted handlers need HttpResponse, collection handlers can use web::Json
+    line_ceiling: 35
+  notes:
+    1. User wants priming on Arc, threads, workers, Mutex — how Actix's multi-threaded runtime relates to shared state before writing real-world handlers
+    2. User wants to learn DB migration patterns — SQLite to PostgreSQL, sqlx feature flags, connection string differences, and schema migration tooling (sqlx-cli migrate)
